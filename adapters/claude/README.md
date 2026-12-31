@@ -1,2 +1,5 @@
 # Claude Code
-Install role files into ~/.claude/agents with YAML frontmatter containing name, description and tools. Planner and reviewer: Read, Grep, Glob. Developer: Read, Grep, Glob, Edit, Write, Bash. Install skills into ~/.claude/skills and merge global-instructions.md into ~/.claude/CLAUDE.md. Tool permissions are additional safeguards, not a substitute for sandboxing.
+
+[Install or upgrade](../../SETUP.md) with `bash install.sh claude`. The installer writes shared roles to `~/.claude/agents/<role>.md` with YAML frontmatter. Code-explorer, planner, architect and reviewer receive Read, Grep and Glob. Developer also receives Edit, Write and Bash. Keep sandbox limits in place.
+
+Skills live in `~/.claude/skills` and global instructions in `~/.claude/CLAUDE.md`.

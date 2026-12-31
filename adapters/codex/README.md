@@ -1,2 +1,5 @@
 # Codex
-Install skills into ~/.agents/skills and merge global-instructions.md into ~/.codex/AGENTS.md. For versions supporting custom agents, configure ~/.codex/agents/<role>.toml with name, description and developer_instructions from the shared role files. Verify agent discovery in your installed version before running workflows. Use read-only sandbox for planner and reviewer where supported.
+
+[Install or upgrade](../../SETUP.md) with `bash install.sh codex`. The installer generates `~/.codex/agents/<role>.toml` from each shared role. Code-explorer, planner, architect and reviewer request a read-only sandbox. Developer inherits the session sandbox. Verify custom agent and sandbox support in your installed version.
+
+Skills live in `~/.agents/skills` and global instructions in `~/.codex/AGENTS.md`.
