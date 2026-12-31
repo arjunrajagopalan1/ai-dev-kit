@@ -1,0 +1,2 @@
+# Development workflow
+For feature implementation use the feature-development skill; for defects use bug-fix; for review use pr-review. Delegate to the named planner, developer and reviewer subagents as directed. Do not implement directly in the orchestrator when a workflow requires delegation. If a required subagent is unavailable, stop and explain. Follow project instructions and tool permissions. Answer simple questions directly.
