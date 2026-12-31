@@ -25,8 +25,14 @@ class InstallerTest(unittest.TestCase):
 
     def check_install(self, adapter, home):
         def install():
-            subprocess.run(["bash", "install.sh", adapter], cwd=ROOT,
-                           env=dict(os.environ, HOME=str(home)), check=True)
+            result = subprocess.run(
+                ["bash", "install.sh", adapter], cwd=ROOT,
+                env=dict(os.environ, HOME=str(home)), check=True,
+                capture_output=True, text=True)
+            for path in (ROOT, home):
+                self.assertFalse(str(path) in result.stdout + result.stderr,
+                                 "Installer printed an absolute local path")
+            return result.stdout
 
         install()
         base = home / ("." + adapter)
@@ -65,7 +71,9 @@ class InstallerTest(unittest.TestCase):
                       agents / ("planner.md" if claude else "planner.toml")]
         for path in customized:
             path.write_text("local changes")
-        install()
+        output = install()
+        self.assertIn("adapters/global-instructions.md", output)
+        self.assertIn("~/" + instructions.relative_to(home).as_posix(), output)
         for path in customized:
             self.assertEqual(path.read_text(), "local changes")
 

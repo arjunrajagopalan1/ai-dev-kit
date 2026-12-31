@@ -39,5 +39,9 @@ for source in "$root"/skills/*; do
  dest="$skills/$(basename "$source")"
  if [[ ! -e "$dest" ]]; then cp -R "$source" "$dest"; fi
 done
-if [[ ! -e "$instructions" ]]; then cp "$root/adapters/global-instructions.md" "$instructions"; else printf 'Merge %s into %s manually.\n' "$root/adapters/global-instructions.md" "$instructions"; fi
+if [[ ! -e "$instructions" ]]; then
+ cp "$root/adapters/global-instructions.md" "$instructions"
+else
+ printf 'Merge adapters/global-instructions.md into ~/%s manually.\n' "${instructions#"$HOME"/}"
+fi
 printf 'Restart your coding agent and verify agent discovery. Existing files were preserved.\n'
